@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student CRUD System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f7;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Flex row for the 3 forms */
+        .form-row {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .box {
+            background: white;
+            padding: 22px;
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            color: #444;
+            border-left: 4px solid #4f46e5;
+            padding-left: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #3e34d1;
+            cursor: pointer;
+        }
+
+        /* Table styles */
+        .table-box {
+            background: white;
+            margin-top: 35px;
+            width: 750px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #e9e9e9;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Student CRUD System</h1>
+
+<!-- THREE FORMS IN ONE ROW -->
+<div class="form-row">
+
+    <!-- Register -->
+    <div class="box">
+        <h3>Register</h3>
+        <form action="/register" method="post">
+            <input type="number" name="id" placeholder="Enter ID" required>
+            <input type="text" name="number" placeholder="Enter Number" required>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <!-- Update -->
+    <div class="box">
+        <h3>Update</h3>
+        <form action="/update" method="post">
+            <input type="number" name="id" placeholder="Enter ID" required>
+            <input type="text" name="number" placeholder="Enter New Number" required>
+            <button type="submit">Update</button>
+        </form>
+    </div>
+
+    <!-- Delete -->
+    <div class="box">
+        <h3>Delete</h3>
+        <form action="/delete" method="post">
+            <input type="number" name="id" placeholder="Enter ID to Delete" required>
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- TABLE BELOW -->
+<div class="table-box">
+    <h3>All Students</h3>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Number</th>
+        </tr>
+
+        <!-- Thymeleaf loop -->
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.number}"></td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
